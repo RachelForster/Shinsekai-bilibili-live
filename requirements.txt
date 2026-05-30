@@ -1,0 +1,4 @@
+# Bilibili 直播弹幕插件依赖
+# 由宿主自动调用 pip install -r 安装
+git+https://github.com/xfgryujk/blivedm.git@master
+aiohttp
