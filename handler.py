@@ -7,13 +7,10 @@ import logging
 import time
 from typing import Callable
 
-import blivedm
-import blivedm.models.web as web_models
-
 logger = logging.getLogger(__name__)
 
 
-class DanmukuHandler(blivedm.BaseHandler):
+class DanmukuHandler:
     """缓冲弹幕/礼物/醒目留言，按防抖+硬上限策略批量推送到 AI 输入队列。"""
 
     def __init__(
@@ -34,22 +31,14 @@ class DanmukuHandler(blivedm.BaseHandler):
 
     # -- Bilibili event callbacks -------------------------------------------
 
-    def _on_danmaku(
-        self, client: blivedm.BLiveClient, message: web_models.DanmakuMessage
-    ) -> None:
-        self._enqueue(f"[弹幕] {message.uname}：{message.msg}")
+    def on_danmaku(self, uname: str, message: str) -> None:
+        self._enqueue(f"[弹幕] {uname}：{message}")
 
-    def _on_gift(
-        self, client: blivedm.BLiveClient, message: web_models.GiftMessage
-    ) -> None:
-        self._enqueue(
-            f"[礼物] {message.uname} 赠送 {message.gift_name} ×{message.num}"
-        )
+    def on_gift(self, uname: str, gift_name: str, num: int) -> None:
+        self._enqueue(f"[礼物] {uname} 赠送 {gift_name} ×{num}")
 
-    def _on_super_chat(
-        self, client: blivedm.BLiveClient, message: web_models.SuperChatMessage
-    ) -> None:
-        self._enqueue(f"[醒目留言 ¥{message.price}] {message.uname}：{message.message}")
+    def on_super_chat(self, uname: str, price: int | float, message: str) -> None:
+        self._enqueue(f"[醒目留言 ¥{price}] {uname}：{message}")
 
     # -- Buffer / debounce --------------------------------------------------
 
