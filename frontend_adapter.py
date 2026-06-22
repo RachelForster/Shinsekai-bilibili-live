@@ -13,6 +13,7 @@ import logging
 import threading
 from typing import Any
 
+from plugins.bilibili_live._vendor import ensure_vendor_path
 from plugins.bilibili_live.handler import DanmukuHandler
 
 logger = logging.getLogger(__name__)
@@ -23,6 +24,7 @@ class BilibiliFrontendDependencyError(RuntimeError):
 
 
 def _load_frontend_dependencies() -> tuple[Any, Any]:
+    ensure_vendor_path()
     try:
         import aiohttp
         import blivedm
