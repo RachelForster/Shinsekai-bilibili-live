@@ -53,5 +53,9 @@ async def _async_client(
         asyncio.get_running_loop(),
         debounce_interval=debounce_interval,
         max_wait_interval=max_wait_interval,
+        room_id=room_id,
     )
-    await run_bilibili_frontend(room_id, sessdata, handler, stop_event)
+    try:
+        await run_bilibili_frontend(room_id, sessdata, handler, stop_event)
+    finally:
+        handler.shutdown()

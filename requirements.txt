@@ -1,3 +1,4 @@
 # Bilibili live plugin dependency.
 # blivedm is vendored under third_party/blivedm.
 aiohttp
+pure_protobuf

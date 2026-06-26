@@ -26,6 +26,9 @@ from plugins.bilibili_live.config_model import (
 )
 from plugins.bilibili_live.client import run_client
 
+# 注册 LLM 工具（sdk.tool_registry）
+from plugins.bilibili_live import llm_tool as _bilibili_llm_tool  # noqa: F401
+
 logger = logging.getLogger(__name__)
 
 
